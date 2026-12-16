@@ -1,0 +1,14 @@
+version: 1.5.1
+pr_number: 112
+bug_fixes:
+- title: Most recent criterion per campaign and ad group
+  description: "Fixes `is_most_recent_record` in [stg_google_ads__campaign_criterion_history](https://fivetran.github.io/dbt_google_ads/#!/model/model.google_ads.stg_google_ads__campaign_criterion_history) and [stg_google_ads__ad_group_criterion_history](https://fivetran.github.io/dbt_google_ads/#!/model/model.google_ads.stg_google_ads__ad_group_criterion_history). Criteria that share an id across parents, such as the United States location criterion, kept a most recent record for only one campaign or ad group. Records now partition by campaign and criterion, or ad group and criterion."
+  details:
+  - "Corrects `total_targeting_criteria`, `location_targeting_count`, `location_targeting_breadth`, `is_device_targeting` and `is_audience_targeting` in [google_ads__campaign_budget_diagnostics_report](https://fivetran.github.io/dbt_google_ads/#!/model/model.google_ads.google_ads__campaign_budget_diagnostics_report)."
+  - "Because `calculated_observation` and `calculated_recommendation` use these values, some campaigns now receive different observations and recommendations."
+  - "Corrects `status` in [google_ads__keyword_report](https://fivetran.github.io/dbt_google_ads/#!/model/model.google_ads.google_ads__keyword_report) by also joining criteria on `ad_group_id`."
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Reported the issue and opened the fix.
+  pr_number: 105
